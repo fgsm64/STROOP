@@ -14,5 +14,6 @@ namespace STROOP.Structs
         Classic,
         Sleek,
         Vertical,
+        Minimalist,
     };
 }

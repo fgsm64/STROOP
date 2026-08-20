@@ -181,6 +181,8 @@ namespace STROOP
                     return Color.Black;
                 case InputDisplayTypeEnum.Vertical:
                     return Color.Black;
+                case InputDisplayTypeEnum.Minimalist:
+                    return Color.Black;
                 default:
                     throw new ArgumentOutOfRangeException();
             }
@@ -196,6 +198,8 @@ namespace STROOP
                     return 0.0007f;
                 case InputDisplayTypeEnum.Vertical:
                     return 0.0014f;
+                case InputDisplayTypeEnum.Minimalist:
+                    return 0.0016f;
                 default:
                     throw new ArgumentOutOfRangeException();
             }

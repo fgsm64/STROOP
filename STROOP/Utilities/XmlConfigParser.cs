@@ -894,6 +894,10 @@ namespace STROOP.Utilities
                                     guiList.Add(CreateInputImageAssoc(
                                         path, FixPathSep(subElement.Value), InputDisplayTypeEnum.Vertical));
                                     break;
+                                case "MinimalistInputImageDirectory":
+                                    guiList.Add(CreateInputImageAssoc(
+                                        path, FixPathSep(subElement.Value), InputDisplayTypeEnum.Minimalist));
+                                    break;
                             }
                         }
                         break;
