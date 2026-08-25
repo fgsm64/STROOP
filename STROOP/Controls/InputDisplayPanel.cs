@@ -199,10 +199,24 @@ namespace STROOP
                 case InputDisplayTypeEnum.Vertical:
                     return 0.0014f;
                 case InputDisplayTypeEnum.Minimalist:
-                    return 0.0016f;
+                    return 0.0029f;
                 default:
                     throw new ArgumentOutOfRangeException();
             }
+        }
+
+        // The game treats any stick magnitude above roughly 70 (e.g. 52/52 on a diagonal)
+        // as fully deflected. Controllers with a larger physical range would otherwise
+        // draw the stick outside the display, so clamp the vector to that magnitude
+        // while preserving its angle.
+        private const float MaxStickMagnitude = 70f;
+
+        private static (float h, float v) ClampStickMagnitude(float h, float v)
+        {
+            float magnitude = (float)Math.Sqrt(h * h + v * v);
+            if (magnitude <= MaxStickMagnitude) return (h, v);
+            float factor = MaxStickMagnitude / magnitude;
+            return (h * factor, v * factor);
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -236,8 +250,9 @@ namespace STROOP
             if (inputs.IsButtonPressed_U2) e.Graphics.DrawImage(gui.ButtonU2Image, scaledRect);
 
             float controlStickOffsetScale = GetScale(_inputDisplayType);
-            float hOffset = inputs.ControlStickH * controlStickOffsetScale * scaledRect.Width;
-            float vOffset = inputs.ControlStickV * controlStickOffsetScale * scaledRect.Width;
+            (float stickH, float stickV) = ClampStickMagnitude(inputs.ControlStickH, inputs.ControlStickV);
+            float hOffset = stickH * controlStickOffsetScale * scaledRect.Width;
+            float vOffset = stickV * controlStickOffsetScale * scaledRect.Width;
 
             RectangleF controlStickRectange = new RectangleF(scaledRect.X + hOffset, scaledRect.Y - vOffset, scaledRect.Width, scaledRect.Height);
             e.Graphics.DrawImage(gui.ControlStickImage, controlStickRectange);
