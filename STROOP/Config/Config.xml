@@ -20,6 +20,7 @@
 	  <Emulator name="Project64" processName="Project64" ramStart="0x4BAF0000" endianness="little" autoDetect="true"/>
     <Emulator name="Dolphin" processName="Dolphin" ramStart="0xe6a180" endianness="big" special="dolphin"/>
     <Emulator name="Mupen64Plus" processName="mupen64plus" ramStart="0x008FF142" endianness="little"/>
+    <Emulator name="RMG" processName="RMG" ramStart="0x0" endianness="little" autoDetect="true"/>
   </Emulators>
   <DoSchemasEvenWork/>
 
